@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+    <head>
+        <meta charset="UTF-8"><title>Lista de Quejas</title>
+        <link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css">
+    </head>
+    <body>
+        <header th:replace="Fragmentos/header :: header"></header>
+        <nav th:replace="Fragmentos/navbar :: navbar"></nav>
+        <main class="container">
+            <h2>Quejas / Sugerencias Recibidas</h2>
+            <table>
+                <thead><tr><th>ID</th><th>Nombre</th><th>Tipo</th><th>Asunto</th><th>Tratado</th><th>Acciones</th></tr></thead>
+                <tbody>
+                    <tr th:each="q : ${quejas}">
+                        <td th:text="${q.id}">1</td>
+                        <td th:text="${q.nombreCliente}">Nombre</td>
+                        <td th:text="${q.tipo}">Tipo</td>
+                        <td th:text="${q.asunto}">Asunto</td>
+                        <td th:text="${q.tratado}">false</td>
+                        <td>
+                            <form th:action="@{'/quejas/' + ${q.id} + '/tratado'}" method="post" style="display:inline;">
+                                <input type="hidden" name="valor" value="true"/>
+                                <button type="submit">Marcar tratado</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+        <footer th:replace="Fragmentos/footer :: footer"></footer>
+    </body>
+</html>

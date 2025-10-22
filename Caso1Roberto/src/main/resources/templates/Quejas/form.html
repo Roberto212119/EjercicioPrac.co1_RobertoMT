@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+    <head>
+        <meta charset="UTF-8"><title>Quejas/Sugerencias</title>
+        <link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css">
+    </head>
+    <body>
+        <header th:replace="Fragmentos/header :: header"></header>
+        <nav th:replace="Fragmentos/navbar :: navbar"></nav>
+        <main class="container">
+            <h2>Quejas / Sugerencias</h2>
+            <form th:action="@{/quejas}" th:object="${queja}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+                <label>Nombre <input th:field="*{nombreCliente}"></label>
+                <label>Email <input th:field="*{email}"></label>
+                <label>Teléfono <input th:field="*{telefono}"></label>
+                <label>Tipo
+                    <select th:field="*{tipo}">
+                        <option value="CONSULTA">Consulta</option>
+                        <option value="SUGERENCIA">Sugerencia</option>
+                        <option value="QUEJA">Queja</option>
+                    </select>
+                </label>
+                <label>Asunto <input th:field="*{asunto}"></label>
+                <label>Mensaje <textarea th:field="*{mensaje}" required></textarea></label>
+                <button type="submit">Enviar</button>
+            </form>
+        </main>
+        <footer th:replace="Fragmentos/footer :: footer"></footer>
+    </body>
+</html>

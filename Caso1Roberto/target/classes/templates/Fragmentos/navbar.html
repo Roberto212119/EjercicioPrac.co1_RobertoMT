@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <div th:fragment="navbar">
+            <a th:href="@{/inicio}">Inicio</a> |
+            <a th:href="@{/libros}">Libros</a> |
+            <a th:href="@{/categorias}">Categorías</a> |
+            <a th:href="@{/quejas/nuevo}">Quejas/Sugerencias</a> |
+            <a th:href="@{/quejas/lista}">Lista de Quejas</a>
+        </div>
+    </body>
+</html>

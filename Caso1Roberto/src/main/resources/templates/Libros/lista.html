@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"><title>Libros</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header th:replace="Fragmentos/header :: header"></header>
+<nav th:replace="Fragmentos/navbar :: navbar"></nav>
+
+<main class="container">
+  <h2>Libros</h2>
+
+  
+  <p><a class="btn" th:href="@{/libros/nuevo}">Nuevo Libro</a></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Título</th><th>Autor</th><th>Categoría</th><th>Disp.</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="l : ${libros}">
+        <td th:text="${l.id}">1</td>
+        <td th:text="${l.titulo}">Titulo</td>
+        <td th:text="${l.autor}">Autor</td>
+        <td th:text="${l.categoria != null ? l.categoria.nombre : '—'}">Cat</td>
+        <td th:text="${l.disponible}">true</td>
+        <td>
+         
+          <a th:href="@{'/libros/' + ${l.id} + '/editar'}">Editar</a>
+
+        
+          <form th:action="@{'/libros/' + ${l.id} + '/eliminar'}" method="post" style="display:inline;">
+            <button type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(libros)}">
+        <td colspan="6">No hay libros registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<footer th:replace="Fragmentos/footer :: footer"></footer>
+</body>
+</html>
